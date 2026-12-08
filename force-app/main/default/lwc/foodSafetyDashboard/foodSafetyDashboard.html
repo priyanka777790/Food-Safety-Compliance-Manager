@@ -1,0 +1,430 @@
+<template>
+    <lightning-card title="Food Safety Dashboard" icon-name="standard:dashboard">
+
+        <!-- Overall Compliance Performance -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Overall Compliance Performance</h2>
+
+            <div class="status-card compliance-progress-card">
+                <p>Passed Checks Percentage</p>
+                <h2>{passedChecksPercentage}%</h2>
+
+                <div class="progress-track">
+                    <div class="progress-fill" style={progressBarStyle}></div>
+                </div>
+
+                <p class="progress-caption">
+                    {passedChecks} out of {totalChecks} checks passed
+                </p>
+
+                <p class="compliance-status" style={complianceStatusStyle}>
+                    {complianceStatusMessage}
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard Banner -->
+        <div class="compliance-banner">
+            <div class="banner-content">
+                <div>
+                    <h2>Food Safety Compliance Center</h2>
+                    <p>
+                        Monitor restaurant inspections, identify food safety risks,
+                        track corrective actions, and maintain compliance.
+                    </p>
+                </div>
+
+                <div class="refresh-section">
+                    <lightning-button label="Refresh Dashboard" title="Refresh Dashboard Statistics"
+                        icon-name="utility:refresh" variant="brand" onclick={handleRefresh}>
+                    </lightning-button>
+
+                    <p class="last-refreshed">
+                        Last Refreshed: {lastRefreshed}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Critical Risk Alert -->
+        <template if:true={criticalRiskInspections}>
+            <div class="alert-card critical-alert">
+                <lightning-icon icon-name="utility:warning" alternative-text="Critical Risk" size="small"
+                    variant="inverse">
+                </lightning-icon>
+
+                <div>
+                    <h2>Critical Risk Alert</h2>
+                    <p>
+                        {criticalRiskInspections} inspection(s) require
+                        immediate attention.
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Overdue Corrective Action Alert -->
+        <template if:true={overdueCorrectiveActions}>
+            <div class="alert-card overdue-alert">
+                <lightning-icon icon-name="utility:error" alternative-text="Overdue Actions" size="small"
+                    variant="inverse">
+                </lightning-icon>
+
+                <div>
+                    <h2>Overdue Corrective Actions</h2>
+                    <p>
+                        {overdueCorrectiveActions} corrective action(s)
+                        are past their due date.
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <!-- KPI Summary -->
+        <div class="dashboard-container">
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card">
+                        <lightning-icon icon-name="utility:record" size="medium"
+                            alternative-text="Inspections"></lightning-icon>
+                        <p>Total Inspections</p>
+                        <h2 class="stat">{totalInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card">
+                        <lightning-icon icon-name="utility:success" size="medium"
+                            alternative-text="Submitted"></lightning-icon>
+                        <p>Submitted Inspections</p>
+                        <h2 class="stat">{submittedInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="stat-card">
+                        <lightning-icon icon-name="utility:warning" size="medium"
+                            alternative-text="Failed"></lightning-icon>
+                        <p>Failed Inspections</p>
+                        <h2 class="stat">{failedInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="stat-card">
+                        <lightning-icon icon-name="utility:settings" size="medium"
+                            alternative-text="Corrective Actions"></lightning-icon>
+                        <p>Open Corrective Actions</p>
+                        <h2 class="stat">{openCorrectiveActions}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="stat-card">
+                        <lightning-icon icon-name="utility:shield" size="medium"
+                            alternative-text="Open Findings"></lightning-icon>
+                        <p>Open Findings</p>
+                        <h2 class="stat">{openFindings}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Inspection Status Overview -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Inspection Status Overview</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Draft</p>
+                        <h2>{draftInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Scheduled</p>
+                        <h2>{scheduledInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Submitted</p>
+                        <h2>{submittedInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-2">
+                    <div class="status-card">
+                        <p>Reviewed</p>
+                        <h2>{reviewedInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-2">
+                    <div class="status-card">
+                        <p>Closed</p>
+                        <h2>{closedInspections}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Risk Level Overview -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Risk Level Overview</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Low Risk</p>
+                        <h2>{lowRiskInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Medium Risk</p>
+                        <h2>{mediumRiskInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>High Risk</p>
+                        <h2>{highRiskInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Critical Risk</p>
+                        <h2>{criticalRiskInspections}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Compliance Score Overview -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Compliance Score Overview</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="status-card">
+                        <p>High Compliance (80% and Above)</p>
+                        <h2>{highComplianceInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="status-card">
+                        <p>Low Compliance (Below 80%)</p>
+                        <h2>{lowComplianceInspections}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Corrective Action Overview -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Corrective Action Overview</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Open Actions</p>
+                        <h2>{openCorrectiveActions}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card overdue-stat-card">
+                        <p>Overdue Actions</p>
+                        <h2>{overdueCorrectiveActions}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>In Progress Actions</p>
+                        <h2>{inProgressActions}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Completed Actions</p>
+                        <h2>{completedActions}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Verified Actions</p>
+                        <h2>{verifiedActions}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Finding Severity Overview -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Finding Severity Overview</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Minor Findings</p>
+                        <h2>{minorFindings}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Major Findings</p>
+                        <h2>{majorFindings}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="status-card">
+                        <p>Critical Findings</p>
+                        <h2>{criticalFindings}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Inspection Trends -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Inspection Trends</h2>
+
+            <p class="progress-caption">
+                Compare inspection activity between the current and previous month.
+            </p>
+
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="status-card trend-current-card">
+                        <lightning-icon icon-name="utility:chart" size="medium" alternative-text="Current Month">
+                        </lightning-icon>
+                        <p>Current Month Inspections</p>
+                        <h2>{currentMonthInspections}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <div class="status-card trend-previous-card">
+                        <lightning-icon icon-name="utility:clock" size="medium" alternative-text="Previous Month">
+                        </lightning-icon>
+                        <p>Previous Month Inspections</p>
+                        <h2>{previousMonthInspections}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Inspection Performance Summary -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Inspection Performance Summary</h2>
+            <div class="slds-grid slds-wrap">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Total Checks</p>
+                        <h2>{totalChecks}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Passed Checks</p>
+                        <h2>{passedChecks}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Failed Checks</p>
+                        <h2>{failedChecks}</h2>
+                    </div>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="status-card">
+                        <p>Critical Failures</p>
+                        <h2>{criticalFailures}</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Inspection Performance Visualization -->
+        <div class="dashboard-container">
+            <h2 class="section-title">Inspection Performance Visualization</h2>
+
+            <div class="performance-legend">
+                <span class="legend-item">
+                    <span class="legend-color passed-legend"></span>
+                    Passed Checks
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-color failed-legend"></span>
+                    Failed Checks
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-color critical-legend"></span>
+                    Critical Failures
+                </span>
+            </div>
+
+            <div class="status-card">
+                <p>Passed Checks</p>
+                <h2>{passedChecks}</h2>
+                <div class="progress-track">
+                    <div class="progress-fill passed-bar" style={passedChecksBarStyle}></div>
+                </div>
+                <p class="progress-caption">
+                    {passedChecksBarPercentage}% of total checks
+                </p>
+            </div>
+
+            <div class="status-card">
+                <p>Failed Checks</p>
+                <h2>{failedChecks}</h2>
+                <div class="progress-track">
+                    <div class="progress-fill failed-bar" style={failedChecksBarStyle}></div>
+                </div>
+                <p class="progress-caption">
+                    {failedChecksBarPercentage}% of total checks
+                </p>
+            </div>
+
+            <div class="status-card">
+                <p>Critical Failures</p>
+                <h2>{criticalFailures}</h2>
+                <div class="progress-track">
+                    <div class="progress-fill critical-bar" style={criticalFailuresBarStyle}></div>
+                </div>
+                <p class="progress-caption">
+                    {criticalFailuresBarPercentage}% of total checks
+                </p>
+            </div>
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Past_Inspection_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Inspection_Status__c, &quot;Scheduled&quot;),
+    NOT(ISBLANK(Inspection_Date__c)),
+    Inspection_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Inspection_Date__c</errorDisplayField>
+    <errorMessage>Inspection date cannot be in the past for a scheduled inspection.</errorMessage>
+</ValidationRule>

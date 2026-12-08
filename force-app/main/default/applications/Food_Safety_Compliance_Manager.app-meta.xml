@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <logo>Food_Safety_Compliance_Emblem</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>A centralized application to manage restaurant inspections, food safety findings, and corrective actions.</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>true</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>true</isOmniPinnedViewEnabled>
+    <label>Food Safety Compliance Manager</label>
+    <navType>Standard</navType>
+    <tabs>Inspection__c</tabs>
+    <tabs>Food_Safety_Dashboard</tabs>
+    <tabs>Inspection_Finding__c</tabs>
+    <tabs>Corrective_Action__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>standard-home</tabs>
+    <tabs>Restaurant_Outlet__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Food_Safety_Compliance_Manager_UtilityBar</utilityBar>
+</CustomApplication>

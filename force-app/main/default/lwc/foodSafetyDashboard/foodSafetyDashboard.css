@@ -1,0 +1,318 @@
+/* =====================================
+   FOOD SAFETY DASHBOARD - MAIN LAYOUT
+===================================== */
+
+.dashboard-container {
+    background: #f4f7fb;
+    padding: 24px;
+    border-radius: 14px;
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* =====================================
+   DASHBOARD BANNER
+===================================== */
+
+.compliance-banner {
+    background: linear-gradient(120deg, #102f56, #1769aa, #2585c7);
+    color: #ffffff;
+    padding: 30px;
+    margin: 10px 0 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(16, 47, 86, 0.18);
+}
+
+.compliance-banner h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.compliance-banner p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #eaf3ff;
+}
+
+/* Refresh Section */
+
+.refresh-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.last-refreshed {
+    font-size: 13px;
+    color: #e0e7ff;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-title {
+    color: #173b63;
+    font-size: 21px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #2585c7;
+    margin: 28px 10px 20px;
+}
+
+/* =====================================
+   KPI STATISTICS CARDS
+===================================== */
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e2eaf3;
+    border-left: 5px solid #1769aa;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(15, 45, 75, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card p {
+    color: #526174;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat {
+    color: #123f6b;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(15, 45, 75, 0.13);
+}
+
+/* =====================================
+   STATUS CARDS
+===================================== */
+
+.status-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 10px;
+    text-align: center;
+    box-shadow: 0 3px 9px rgba(15, 45, 75, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.status-card p {
+    color: #526174;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.status-card h2 {
+    color: #123f6b;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(15, 45, 75, 0.12);
+}
+
+/* =====================================
+   COMPLIANCE PROGRESS
+===================================== */
+
+.compliance-progress-card {
+    max-width: 700px;
+    margin: 15px auto;
+}
+
+.progress-track {
+    width: 100%;
+    height: 16px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.progress-caption {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* =====================================
+   INSPECTION PERFORMANCE LEGEND
+===================================== */
+
+.performance-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.passed-legend {
+    background-color: #16a34a;
+}
+
+.failed-legend {
+    background-color: #f59e0b;
+}
+
+.critical-legend {
+    background-color: #dc2626;
+}
+
+/* =====================================
+   RESPONSIVE LAYOUT
+===================================== */
+
+@media screen and (max-width: 768px) {
+    .dashboard-container {
+        padding: 12px;
+    }
+
+    .compliance-banner {
+        padding: 20px;
+        margin: 5px 0 20px;
+    }
+
+    .compliance-banner h2 {
+        font-size: 21px;
+    }
+
+    .refresh-section {
+        align-items: flex-start;
+        margin-top: 18px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin: 22px 5px 15px;
+    }
+
+    .stat-card,
+    .status-card {
+        margin: 8px 3px;
+        padding: 18px;
+    }
+
+    .stat {
+        font-size: 27px;
+    }
+
+    .performance-legend {
+        gap: 12px;
+    }
+}
+
+/* Critical and Overdue Alerts */
+
+.alert-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    margin: 15px 24px;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+.alert-card h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.alert-card p {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0;
+}
+
+.critical-alert {
+    background: linear-gradient(120deg, #991b1b, #dc2626);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+}
+
+.overdue-alert {
+    background: linear-gradient(120deg, #9a3412, #ea580c);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.18);
+}
+
+.overdue-stat-card {
+    border-left: 5px solid #dc2626;
+}
+
+.overdue-stat-card h2 {
+    color: #dc2626;
+}
+
+/* Inspection Trends */
+
+.trend-current-card {
+    border-left: 5px solid #2563eb;
+    background: #eff6ff;
+}
+
+.trend-current-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.trend-previous-card {
+    border-left: 5px solid #7c3aed;
+    background: #f5f3ff;
+}
+
+.trend-previous-card h2 {
+    color: #7c3aed;
+    font-size: 30px;
+    font-weight: 700;
+}
